@@ -2,7 +2,7 @@
 
 会员空间平台 UAT 阶段使用的缺陷登记表与流转规则：一张十五列的登记表（Excel 与 Markdown 两种形态）、
 一份逐状态写明进入条件与可操作角色的流转说明、一份十五字段的字段字典、五条虚构示例，
-以及一个把三项验收标准变成可机器复跑的校验脚本与 34 条测试。
+以及一个把三项验收标准变成可机器复跑的校验脚本与 36 条测试。
 
 ## 交付物清单
 
@@ -15,7 +15,7 @@
 | `docs/uat/examples.md` | 五条虚构缺陷示例的完整字段 | 3 |
 | `tools/fixtures/defects-5.json` | 五条示例的机器可读数据，登记表由它生成 | 3 |
 | `tools/check_defects.py` | 校验脚本，把三项验收标准变成退出码 | 1、2、3 |
-| `tests/test_template.py` | 34 条 pytest 测试，含每类断言的反向用例 | 1、2、3 |
+| `tests/test_template.py` | 36 条 pytest 测试，含每类断言的反向用例与可重复生成用例 | 1、2、3 |
 
 ## 目录结构
 
@@ -85,8 +85,10 @@ fields: 15  records: 5  states: 6
 
 同一份 fixtures 连续生成两次得到的 xlsx 字节完全相同：`tools/build_template.py` 保存后用
 `save_workbook` 重写一遍压缩包，把 `docProps/core.xml` 的修改时间和每个 zip 成员的时间戳
-固定到 2026-12-01 09:00:00，抵消 openpyxl 每次保存都写当前时刻的行为。这样评审重跑生成
-脚本后 `git status` 不会出现差异，可以据此判断产物是否被改动。
+统一成同一个构建时间戳，抵消 openpyxl 每次保存都写当前时刻的行为。构建时间戳的取值走
+`build_stamp()`：默认是固定值 2026-12-01 09:00:00，设了环境变量 `SOURCE_DATE_EPOCH`
+（可复现构建的通用约定，秒级 Unix 时间）则按该时刻打戳。这样评审重跑生成脚本后
+`git status` 不会出现差异，接 CI 时也能按流水线时间出包。
 
 ## 校验三项验收标准
 
@@ -113,10 +115,10 @@ python -m pytest tests -q -p no:cacheprovider
 实测输出末行（进度点号略去）：
 
 ```
-34 passed in 7.26s
+36 passed in 10.26s
 ```
 
-时间随机器不同会变，判定依据是用例数 34 与退出码 0。
+时间随机器不同会变，判定依据是用例数 36 与退出码 0。
 
 ## 十五个字段
 
@@ -139,6 +141,11 @@ python -m pytest tests -q -p no:cacheprovider
 | 15 | 发现版本/环境 | 是 | 形如 v0.9.3 联调环境 |
 
 类型、取值枚举、示例与逐字段校验规则见 `docs/uat/field-dictionary.md`。
+
+验收标准要求十五个字段，需求原文的本单范围一句里列出十四项，两者差一项，第十五项固定为
+发现版本/环境，固定排在最后一列，不改变原文十四项的语义与顺序。推导理由与三条依据写在
+`docs/uat/field-dictionary.md` 的第十五个字段的来源一节，三处同源常量都是十五项，
+改动其一会被校验脚本与测试同时拦下。
 
 ## 六个状态
 
@@ -187,7 +194,7 @@ python -m pytest tests -q -p no:cacheprovider
 | --- | --- |
 | `docs/checks/ac-evidence.log` | 五列证据表：AC 编号、检查项、期望、实测、证据文件 |
 | `docs/checks/validate-all.log` | `python tools/check_defects.py --all` 的完整输出 |
-| `docs/checks/pytest.log` | pytest 输出，34 passed |
+| `docs/checks/pytest.log` | pytest 输出，36 passed |
 | `docs/checks/clean-run.log` | 全新目录加全新 venv 的安装与复跑全过程 |
 | `tools/reports/ac1-columns.txt` | 只跑 `--columns` 的输出 |
 | `tools/reports/ac2-workflow.txt` | 只跑 `--workflow` 的输出 |

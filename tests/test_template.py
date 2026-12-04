@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -375,3 +376,32 @@ def test_cli_all_exits_zero():
     assert result.returncode == 0, result.stdout + result.stderr
     assert "结果: PASS" in result.stdout
     assert "不通过项: 0" in result.stdout
+
+# ---------- 可重复生成 ----------
+
+def build_into(target: Path, epoch: str | None = None) -> Path:
+    """在临时目录里跑一遍生成脚本，返回产出的 xlsx 路径。"""
+    shutil.copytree(ROOT / "tools" / "fixtures", target / "tools" / "fixtures")
+    env = dict(os.environ)
+    env.pop("SOURCE_DATE_EPOCH", None)
+    if epoch is not None:
+        env["SOURCE_DATE_EPOCH"] = epoch
+    subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "build_template.py"), "--root", str(target)],
+        check=True, capture_output=True, env=env,
+    )
+    return target / "docs" / "uat" / "defect-template.xlsx"
+
+
+def test_generation_is_byte_identical_across_runs():
+    with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
+        left = build_into(Path(first)).read_bytes()
+        right = build_into(Path(second)).read_bytes()
+    assert left == right
+
+
+def test_source_date_epoch_overrides_the_stamp():
+    with tempfile.TemporaryDirectory() as plain, tempfile.TemporaryDirectory() as pinned:
+        default_bytes = build_into(Path(plain)).read_bytes()
+        pinned_bytes = build_into(Path(pinned), epoch="1799000000").read_bytes()
+    assert default_bytes != pinned_bytes

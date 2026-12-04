@@ -15,9 +15,10 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 import re
 import zipfile
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -196,17 +197,31 @@ def build_examples_md(records: list[dict[str, str]]) -> str:
     return "\n".join(lines)
 
 
+def build_stamp() -> datetime:
+    """构建时间戳：默认固定值，可用环境变量 SOURCE_DATE_EPOCH 覆盖。
+
+    固定值让仓库里的产物可复现；需要按构建时刻打戳的场景（例如接 CI）
+    通过环境变量注入秒级时间，遵守可复现构建的通用约定。
+    """
+    raw = os.environ.get("SOURCE_DATE_EPOCH")
+    if raw:
+        return datetime.fromtimestamp(int(raw), tz=timezone.utc).replace(tzinfo=None)
+    return datetime(2026, 12, 1, 9, 0, 0)
+
+
 def save_workbook(workbook: Workbook, target: Path) -> None:
     """保存工作簿，并把 core.xml 的修改时间与 zip 成员时间戳固定下来。
 
     openpyxl 的 Workbook.save 会无条件把 properties.modified 改成当前时刻，
     同一份 fixtures 连续生成两次得到的字节不同，评审复跑就无法比对产物。
-    这里先写入内存，再把修改时间与每个成员的时间戳改回固定值，保证可重复生成。
+    这里先写入内存，再把修改时间与每个成员的时间戳改回同一个构建时间戳，保证可重复生成。
     """
     buffer = io.BytesIO()
     workbook.save(buffer)
     buffer.seek(0)
-    stamp = (workbook.properties.created or datetime(2026, 12, 1, 9, 0, 0)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    built = workbook.properties.created or build_stamp()
+    stamp = built.strftime("%Y-%m-%dT%H:%M:%SZ")
+    member_time = (built.year, built.month, built.day, built.hour, built.minute, built.second)
     with zipfile.ZipFile(buffer) as source:
         members = [(info.filename, source.read(info.filename)) for info in source.infolist()]
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
@@ -216,7 +231,7 @@ def save_workbook(workbook: Workbook, target: Path) -> None:
                 text = re.sub(r"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)",
                               lambda match: match.group(1) + stamp + match.group(2), text)
                 payload = text.encode("utf-8")
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 9, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=member_time)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o600 << 16
             archive.writestr(info, payload)
@@ -233,7 +248,7 @@ def main() -> int:
     build_register(wb, records)
     build_states(wb)
     build_severity(wb)
-    stamp = datetime(2026, 12, 1, 9, 0, 0)
+    stamp = build_stamp()
     wb.properties.creator = "UAT Delivery Team"
     wb.properties.title = "UAT 缺陷登记模板"
     wb.properties.created = stamp

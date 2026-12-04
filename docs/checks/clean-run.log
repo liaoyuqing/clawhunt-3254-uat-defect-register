@@ -111,8 +111,8 @@ $ venv/Scripts/python tools/check_defects.py --all
 EXIT=0
 
 $ venv/Scripts/python -m pytest tests -q -p no:cacheprovider
-..................................                                       [100%]
-34 passed in 8.55s
+....................................                                     [100%]
+36 passed in 11.23s
 EXIT=0
 
 summary: step1=0 step2=0 step3=0 step4=0 step5=0 step6=0

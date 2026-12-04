@@ -1,5 +1,5 @@
 # command: python -m pytest tests -q -p no:cacheprovider
 # interpreter: Python 3.11.9
 
-..................................                                       [100%]
-34 passed in 7.26s
+....................................                                     [100%]
+36 passed in 10.26s

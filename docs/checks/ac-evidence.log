@@ -47,6 +47,6 @@ AC3 | 反向用例：删一条示例 | 校验退出码 1 | 1 失败，提示示�
 AC3 | 反向用例：示例写第七种状态 | 校验退出码 1 | 1 失败，提示状态取值属于六状态 | docs/checks/pytest.log
 AC3 | 反向用例：复现步骤只写两步 | 校验退出码 1 | 1 失败，提示复现步骤不少于 3 步 | docs/checks/pytest.log
 AC3 | 反向用例：提交人填手机号 | 校验退出码 1 | 1 失败，提示手机号 1 命中 | docs/checks/pytest.log
-全局 | pytest 用例数 | 34 条 | 34 passed | docs/checks/pytest.log
+全局 | pytest 用例数 | 36 条 | 36 passed | docs/checks/pytest.log
 全局 | 校验脚本全量断言 | 0 个不通过项 | 71 条断言全部通过，不通过项 0 | docs/checks/validate-all.log
 全局 | 全新目录加全新 venv 复跑 | 六个步骤退出码全 0 | step1 至 step6 全 0，结果 PASS | docs/checks/clean-run.log
