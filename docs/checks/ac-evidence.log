@@ -17,7 +17,7 @@ AC1 | 无手机号与邮箱形态字符串 | 0 命中 | 0 命中 | tools/reports
 AC1 | 状态流转页行数 | 6 行 | 6 行 | tools/reports/ac1-columns.txt
 AC1 | 严重程度定义页行数 | 4 行 | 4 行 | tools/reports/ac1-columns.txt
 AC1 | Markdown 镜像与字段字典同步 | 15 列、15 行 | 15 列、15 行 | tools/reports/ac1-columns.txt
-AC1 | 反向用例：加第十六列 | 校验退出码 1 | 1 失败，提示表头列数不等于 15 | docs/checks/pytest.log
+AC1 | 反向用例：副本多写一列 | 校验退出码 1 | 1 失败，提示表头列数不等于 15 | docs/checks/pytest.log
 AC1 | 反向用例：改列名 | 校验退出码 1 | 1 失败，提示表头与字段字典不一致 | docs/checks/pytest.log
 AC1 | 反向用例：加第七个状态行 | 校验退出码 1 | 1 失败，提示状态流转页行数不符 | docs/checks/pytest.log
 AC2 | 状态小节数 | 6 节 | 6 节 | tools/reports/ac2-workflow.txt
