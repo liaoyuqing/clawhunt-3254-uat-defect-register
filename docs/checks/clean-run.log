@@ -1,6 +1,5 @@
 # clean run: fresh directory + fresh venv
 # command: python -m venv venv ; pip install -r requirements.txt ; python tools/build_template.py ; python tools/check_defects.py --all ; python -m pytest tests -q
-# clean run: 全新目录 + 全新 venv
 
 # clean run: 全新目录 + 全新 venv
 # source tree files: 22
