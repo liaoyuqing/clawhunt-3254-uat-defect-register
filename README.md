@@ -115,7 +115,7 @@ python -m pytest tests -q -p no:cacheprovider
 实测输出末行（进度点号略去）：
 
 ```
-36 passed in 5.24s
+36 passed in 6.63s
 ```
 
 时间随机器不同会变，判定依据是用例数 36 与退出码 0。
