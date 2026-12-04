@@ -1,8 +1,9 @@
 # clean run: fresh directory + fresh venv
 # command: python -m venv venv ; pip install -r requirements.txt ; python tools/build_template.py ; python tools/check_defects.py --all ; python -m pytest tests -q
+# clean run: 全新目录 + 全新 venv
 
 # clean run: 全新目录 + 全新 venv
-# source tree files: 19
+# source tree files: 22
 
 $ python -m venv venv
 EXIT=0
@@ -112,7 +113,7 @@ EXIT=0
 
 $ venv/Scripts/python -m pytest tests -q -p no:cacheprovider
 ..................................                                       [100%]
-34 passed in 4.11s
+34 passed in 3.54s
 EXIT=0
 
 summary: step1=0 step2=0 step3=0 step4=0 step5=0 step6=0

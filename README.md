@@ -90,7 +90,7 @@ python tools/check_defects.py --all
 ```
 
 也可以只跑一项：`--columns` 查十五列，`--workflow` 查六个状态的进入条件与角色，`--examples` 查五条示例。
-实测输出 130 行、71 条断言（AC1 30 条、AC2 17 条、AC3 24 条），末两行为：
+实测输出 79 行、71 条断言（AC1 30 条、AC2 17 条、AC3 24 条），末两行为：
 
 ```
 不通过项: 0
@@ -108,7 +108,7 @@ python -m pytest tests -q -p no:cacheprovider
 实测输出末行（进度点号略去）：
 
 ```
-34 passed in 7.08s
+34 passed in 5.85s
 ```
 
 ## 十五个字段

@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -40,11 +41,15 @@ EXPECTED_STATES = ("新建", "已确认", "修复中", "待复验", "已关闭",
 
 
 def run_cli(root: Path, *flags: str) -> subprocess.CompletedProcess[str]:
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     return subprocess.run(
         [sys.executable, str(SPEC), *flags, "--root", str(root)],
         capture_output=True,
         text=True,
         encoding="utf-8",
+        env=env,
     )
 
 
