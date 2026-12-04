@@ -13,7 +13,10 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
+import re
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -193,6 +196,32 @@ def build_examples_md(records: list[dict[str, str]]) -> str:
     return "\n".join(lines)
 
 
+def save_workbook(workbook: Workbook, target: Path) -> None:
+    """保存工作簿，并把 core.xml 的修改时间与 zip 成员时间戳固定下来。
+
+    openpyxl 的 Workbook.save 会无条件把 properties.modified 改成当前时刻，
+    同一份 fixtures 连续生成两次得到的字节不同，评审复跑就无法比对产物。
+    这里先写入内存，再把修改时间与每个成员的时间戳改回固定值，保证可重复生成。
+    """
+    buffer = io.BytesIO()
+    workbook.save(buffer)
+    buffer.seek(0)
+    stamp = (workbook.properties.created or datetime(2026, 12, 1, 9, 0, 0)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with zipfile.ZipFile(buffer) as source:
+        members = [(info.filename, source.read(info.filename)) for info in source.infolist()]
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, payload in members:
+            if name == "docProps/core.xml":
+                text = payload.decode("utf-8")
+                text = re.sub(r"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)",
+                              lambda match: match.group(1) + stamp + match.group(2), text)
+                payload = text.encode("utf-8")
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 1, 9, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o600 << 16
+            archive.writestr(info, payload)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="生成 UAT 缺陷登记表与 Markdown 镜像")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[1]))
@@ -213,7 +242,7 @@ def main() -> int:
     out_dir = root / "docs" / "uat"
     out_dir.mkdir(parents=True, exist_ok=True)
     xlsx = out_dir / "defect-template.xlsx"
-    wb.save(xlsx)
+    save_workbook(wb, xlsx)
     (out_dir / "defect-template.md").write_text(build_register_md(records), encoding="utf-8")
     (out_dir / "examples.md").write_text(build_examples_md(records), encoding="utf-8")
 

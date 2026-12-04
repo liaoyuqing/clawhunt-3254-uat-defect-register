@@ -79,11 +79,15 @@ def main() -> int:
         extra.append((old, new))
 
     text = normalize(read_text(source), root, extra)
+    # 子进程输出可能是 CRLF，写回时又会被文本模式再转一次，产生 CR CR LF，
+    # 这里统一成 LF，并用 newline="" 落盘，保证入库日志的换行与行数稳定。
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     if args.header:
         text = "\n".join(args.header) + "\n\n" + text
     target = Path(args.target)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    with open(target, "w", encoding="utf-8", newline="") as handle:
+        handle.write(text)
 
     hits = residuals(text)
     if "\x00" in text:

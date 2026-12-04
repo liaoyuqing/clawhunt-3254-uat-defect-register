@@ -83,6 +83,11 @@ fields: 15  records: 5  states: 6
 登记表与两份 Markdown 镜像都由 `tools/fixtures/defects-5.json` 生成，改示例只改 fixtures，
 避免 Excel、镜像与测试三处各写一份而对不上。
 
+同一份 fixtures 连续生成两次得到的 xlsx 字节完全相同：`tools/build_template.py` 保存后用
+`save_workbook` 重写一遍压缩包，把 `docProps/core.xml` 的修改时间和每个 zip 成员的时间戳
+固定到 2026-12-01 09:00:00，抵消 openpyxl 每次保存都写当前时刻的行为。这样评审重跑生成
+脚本后 `git status` 不会出现差异，可以据此判断产物是否被改动。
+
 ## 校验三项验收标准
 
 ```
@@ -108,8 +113,10 @@ python -m pytest tests -q -p no:cacheprovider
 实测输出末行（进度点号略去）：
 
 ```
-34 passed in 5.85s
+34 passed in 7.26s
 ```
+
+时间随机器不同会变，判定依据是用例数 34 与退出码 0。
 
 ## 十五个字段
 

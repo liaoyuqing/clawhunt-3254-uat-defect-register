@@ -1,119 +1,119 @@
 # clean run: fresh directory + fresh venv
 # command: python -m venv venv ; pip install -r requirements.txt ; python tools/build_template.py ; python tools/check_defects.py --all ; python -m pytest tests -q
 
-# clean run: 全新目录 + 全新 venv
-# source tree files: 22
-
-$ python -m venv venv
-EXIT=0
-
-$ venv/Scripts/python -m pip install -q -r requirements.txt
-EXIT=0
-
-$ venv/Scripts/python -m pip freeze
-colorama==0.4.6
-et_xmlfile==2.0.0
-iniconfig==2.3.1
-openpyxl==3.1.5
-packaging==26.4
-pluggy==1.7.0
-Pygments==2.21.0
-pytest==8.4.2
-EXIT=0
-
-$ venv/Scripts/python tools/build_template.py
-generated: docs/uat/defect-template.xlsx
-generated: docs/uat/defect-template.md
-generated: docs/uat/examples.md
-fields: 15  records: 5  states: 6
-EXIT=0
-
-$ venv/Scripts/python tools/check_defects.py --all
-== 登记表十五列 ==
-[PASS] 登记表文件存在 -> docs/uat/defect-template.xlsx
-[PASS] 登记表 Markdown 镜像存在 -> docs/uat/defect-template.md
-[PASS] 字段字典文件存在 -> docs/uat/field-dictionary.md
-[PASS] 工作表为三页且顺序正确 -> 缺陷登记、状态流转、严重程度定义
-[PASS] 表头列数等于 15 -> 15 列
-[PASS] 表头十五列与字段字典逐字一致 -> 编号 | 端口 | 模块 | 标题 | 复现步骤 | 预期结果 | 实际结果 | 截图或录屏 | 严重程度 | 优先级 | 提交人 | 负责人 | 状态 | 复验记录 | 发现版本/环境
-列名: 编号 | 端口 | 模块 | 标题 | 复现步骤 | 预期结果 | 实际结果 | 截图或录屏 | 严重程度 | 优先级 | 提交人 | 负责人 | 状态 | 复验记录 | 发现版本/环境
-[PASS] 登记页示例行数等于 5 -> 5 行
-[PASS] 登记页 十五字段无空值 -> 75/75 非空
-[PASS] 登记页 编号形如 DEF-四位数字 -> DEF-0001 DEF-0002 DEF-0003 DEF-0004 DEF-0005
-[PASS] 登记页 编号唯一 -> 5/5
-[PASS] 登记页 编号从 DEF-0001 连续 -> DEF-0001..DEF-0005
-[PASS] 登记页 端口取值属于 2 个合法值 -> 运营端、会员端
-[PASS] 登记页 模块取值属于 6 个合法值 -> 5 个模块被使用
-[PASS] 登记页 严重程度取值属于四档 -> 覆盖 4/4 档
-[PASS] 登记页 优先级取值属于四档 -> 覆盖 4 档
-[PASS] 登记页 状态取值属于六状态 -> 覆盖 5/6 个状态
-[PASS] 登记页 复验记录与状态匹配 -> 5/5 匹配
-[PASS] 登记页 发现版本/环境形如 vX.Y.Z 环境名 -> v0.9.2 联调环境、v0.9.3 联调环境、v0.9.4 联调环境
-[PASS] 登记页 复现步骤不少于 3 步 -> 最少 4 步，最多 4 步
-[PASS] 登记页 复现步骤逐行编号 -> 20 行全部以序号开头
-[PASS] 登记页 预期结果与实际结果不同 -> 5/5
-[PASS] 登记页 截图或录屏为 evidence/ 下的示意路径 -> 5/5
-[PASS] 登记页 无手机号形态的字符串 -> 0 命中
-[PASS] 登记页 无邮箱形态的字符串 -> 0 命中
-[PASS] 状态流转页六行与六状态逐字一致 -> 6 行
-[PASS] 严重程度定义页四行与四档逐字一致 -> 4 行
-[PASS] Markdown 镜像表头同样为 15 列 -> 15 列
-[PASS] Markdown 镜像含 5 行示例 -> 5 行
-[PASS] 字段字典数据行等于 15 -> 15 行
-[PASS] 字段字典逐行字段名与表头一致 -> 15 行
-== 六状态流转规则 ==
-[PASS] 流转规则文件存在 -> docs/uat/defect-workflow.md
-[PASS] 状态小节数等于 6 -> 6 节
-[PASS] 六个状态名与交付要求逐字一致 -> 新建、已确认、修复中、待复验、已关闭、不修复
-[PASS] 六个状态各写了进入条件 -> 6/6 节
-[PASS] 六个状态各写了可操作角色 -> 6/6 节
-[PASS] 六个状态各写了出口 -> 6/6 节
-[PASS] 角色条目总数 -> 13 条
-[PASS] 角色名全部落在五个岗位白名单内 -> 测试执行人、缺陷管理员、模块开发、测试负责人、产品负责人
-[PASS] 没有把状态权限写成任何人可改 -> 0 命中
-[PASS] 存在合法流转表 -> 合法流转
-[PASS] 存在非法流转表 -> 非法流转
-[PASS] 合法流转边不少于 6 条 -> 10 条
-[PASS] 非法流转边不少于 4 条 -> 6 条
-[PASS] 合法流转的起止状态与角色均合法 -> 10 条边
-[PASS] 非法流转表只引用六状态且都写了拒绝理由 -> 6 条边
-[PASS] 同一对状态没有既合法又非法 -> 0 冲突
-[PASS] 除初始状态外每个状态都有合法入边 -> 5/5 有入边
-合法流转边: 不修复->已确认、修复中->不修复、修复中->待复验、已关闭->已确认、已确认->不修复、已确认->修复中、待复验->修复中、待复验->已关闭、新建->不修复、新建->已确认
-状态小节: 新建、已确认、修复中、待复验、已关闭、不修复
-== 五条虚构示例 ==
-[PASS] 示例数据文件存在 -> tools/fixtures/defects-5.json
-[PASS] 示例说明文件存在 -> docs/uat/examples.md
-[PASS] 虚构示例恰为 5 条 -> 5 条
-[PASS] 每条示例的键与十五字段完全一致 -> 5/5 条
-[PASS] 示例 十五字段无空值 -> 75/75 非空
-[PASS] 示例 编号形如 DEF-四位数字 -> DEF-0001 DEF-0002 DEF-0003 DEF-0004 DEF-0005
-[PASS] 示例 编号唯一 -> 5/5
-[PASS] 示例 编号从 DEF-0001 连续 -> DEF-0001..DEF-0005
-[PASS] 示例 端口取值属于 2 个合法值 -> 运营端、会员端
-[PASS] 示例 模块取值属于 6 个合法值 -> 5 个模块被使用
-[PASS] 示例 严重程度取值属于四档 -> 覆盖 4/4 档
-[PASS] 示例 优先级取值属于四档 -> 覆盖 4 档
-[PASS] 示例 状态取值属于六状态 -> 覆盖 5/6 个状态
-[PASS] 示例 复验记录与状态匹配 -> 5/5 匹配
-[PASS] 示例 发现版本/环境形如 vX.Y.Z 环境名 -> v0.9.2 联调环境、v0.9.3 联调环境、v0.9.4 联调环境
-[PASS] 示例 复现步骤不少于 3 步 -> 最少 4 步，最多 4 步
-[PASS] 示例 复现步骤逐行编号 -> 20 行全部以序号开头
-[PASS] 示例 预期结果与实际结果不同 -> 5/5
-[PASS] 示例 截图或录屏为 evidence/ 下的示意路径 -> 5/5
-[PASS] 示例 无手机号形态的字符串 -> 0 命中
-[PASS] 示例 无邮箱形态的字符串 -> 0 命中
-[PASS] 四条严重程度全部被覆盖 -> 致命=1，严重=2，一般=1，轻微=1
-[PASS] 示例覆盖至少四个状态 -> 修复中、已关闭、已确认、待复验、新建
-[PASS] 五条示例都在说明文件里出现 -> 5/5 命中
-不通过项: 0
-结果: PASS
-EXIT=0
-
-$ venv/Scripts/python -m pytest tests -q -p no:cacheprovider
-..................................                                       [100%]
-34 passed in 3.54s
-EXIT=0
-
-summary: step1=0 step2=0 step3=0 step4=0 step5=0 step6=0
-result: PASS
+# source files (excluding docs/checks logs): 18
+# evidence logs shipped in this tree: 4
+
+$ python -m venv venv
+EXIT=0
+
+$ venv/Scripts/python -m pip install -q -r requirements.txt
+EXIT=0
+
+$ venv/Scripts/python -m pip freeze
+colorama==0.4.6
+et_xmlfile==2.0.0
+iniconfig==2.3.1
+openpyxl==3.1.5
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==8.4.2
+EXIT=0
+
+$ venv/Scripts/python tools/build_template.py
+generated: docs/uat/defect-template.xlsx
+generated: docs/uat/defect-template.md
+generated: docs/uat/examples.md
+fields: 15  records: 5  states: 6
+EXIT=0
+
+$ venv/Scripts/python tools/check_defects.py --all
+== �ǼǱ�ʮ���� ==
+[PASS] �ǼǱ��ļ����� -> docs/uat/defect-template.xlsx
+[PASS] �ǼǱ� Markdown ������� -> docs/uat/defect-template.md
+[PASS] �ֶ��ֵ��ļ����� -> docs/uat/field-dictionary.md
+[PASS] ������Ϊ��ҳ��˳����ȷ -> ȱ�ݵǼǡ�״̬��ת�����س̶ȶ���
+[PASS] ��ͷ�������� 15 -> 15 ��
+[PASS] ��ͷʮ�������ֶ��ֵ�����һ�� -> ��� | �˿� | ģ�� | ���� | ���ֲ��� | Ԥ�ڽ�� | ʵ�ʽ�� | ��ͼ��¼�� | ���س̶� | ���ȼ� | �ύ�� | ������ | ״̬ | �����¼ | ���ְ汾/����
+����: ��� | �˿� | ģ�� | ���� | ���ֲ��� | Ԥ�ڽ�� | ʵ�ʽ�� | ��ͼ��¼�� | ���س̶� | ���ȼ� | �ύ�� | ������ | ״̬ | �����¼ | ���ְ汾/����
+[PASS] �Ǽ�ҳʾ���������� 5 -> 5 ��
+[PASS] �Ǽ�ҳ ʮ���ֶ��޿�ֵ -> 75/75 �ǿ�
+[PASS] �Ǽ�ҳ ������� DEF-��λ���� -> DEF-0001 DEF-0002 DEF-0003 DEF-0004 DEF-0005
+[PASS] �Ǽ�ҳ ���Ψһ -> 5/5
+[PASS] �Ǽ�ҳ ��Ŵ� DEF-0001 ���� -> DEF-0001..DEF-0005
+[PASS] �Ǽ�ҳ �˿�ȡֵ���� 2 ���Ϸ�ֵ -> ��Ӫ�ˡ���Ա��
+[PASS] �Ǽ�ҳ ģ��ȡֵ���� 6 ���Ϸ�ֵ -> 5 ��ģ�鱻ʹ��
+[PASS] �Ǽ�ҳ ���س̶�ȡֵ�����ĵ� -> ���� 4/4 ��
+[PASS] �Ǽ�ҳ ���ȼ�ȡֵ�����ĵ� -> ���� 4 ��
+[PASS] �Ǽ�ҳ ״̬ȡֵ������״̬ -> ���� 5/6 ��״̬
+[PASS] �Ǽ�ҳ �����¼��״̬ƥ�� -> 5/5 ƥ��
+[PASS] �Ǽ�ҳ ���ְ汾/�������� vX.Y.Z ������ -> v0.9.2 ����������v0.9.3 ����������v0.9.4 ��������
+[PASS] �Ǽ�ҳ ���ֲ��費���� 3 �� -> ���� 4 ������� 4 ��
+[PASS] �Ǽ�ҳ ���ֲ������б�� -> 20 ��ȫ������ſ�ͷ
+[PASS] �Ǽ�ҳ Ԥ�ڽ����ʵ�ʽ����ͬ -> 5/5
+[PASS] �Ǽ�ҳ ��ͼ��¼��Ϊ evidence/ �µ�ʾ��·�� -> 5/5
+[PASS] �Ǽ�ҳ ���ֻ�����̬���ַ��� -> 0 ����
+[PASS] �Ǽ�ҳ ��������̬���ַ��� -> 0 ����
+[PASS] ״̬��תҳ��������״̬����һ�� -> 6 ��
+[PASS] ���س̶ȶ���ҳ�������ĵ�����һ�� -> 4 ��
+[PASS] Markdown �����ͷͬ��Ϊ 15 �� -> 15 ��
+[PASS] Markdown ���� 5 ��ʾ�� -> 5 ��
+[PASS] �ֶ��ֵ������е��� 15 -> 15 ��
+[PASS] �ֶ��ֵ������ֶ������ͷһ�� -> 15 ��
+== ��״̬��ת���� ==
+[PASS] ��ת�����ļ����� -> docs/uat/defect-workflow.md
+[PASS] ״̬С�������� 6 -> 6 ��
+[PASS] ����״̬���뽻��Ҫ������һ�� -> �½�����ȷ�ϡ��޸��С������顢�ѹرա����޸�
+[PASS] ����״̬��д�˽������� -> 6/6 ��
+[PASS] ����״̬��д�˿ɲ�����ɫ -> 6/6 ��
+[PASS] ����״̬��д�˳��� -> 6/6 ��
+[PASS] ��ɫ��Ŀ���� -> 13 ��
+[PASS] ��ɫ��ȫ�����������λ�������� -> ����ִ���ˡ�ȱ�ݹ���Ա��ģ�鿪�������Ը����ˡ���Ʒ������
+[PASS] û�а�״̬Ȩ��д���κ��˿ɸ� -> 0 ����
+[PASS] ���ںϷ���ת�� -> �Ϸ���ת
+[PASS] ���ڷǷ���ת�� -> �Ƿ���ת
+[PASS] �Ϸ���ת�߲����� 6 �� -> 10 ��
+[PASS] �Ƿ���ת�߲����� 4 �� -> 6 ��
+[PASS] �Ϸ���ת����ֹ״̬���ɫ���Ϸ� -> 10 ����
+[PASS] �Ƿ���ת��ֻ������״̬�Ҷ�д�˾ܾ����� -> 6 ����
+[PASS] ͬһ��״̬û�мȺϷ��ַǷ� -> 0 ��ͻ
+[PASS] ����ʼ״̬��ÿ��״̬���кϷ���� -> 5/5 �����
+�Ϸ���ת��: ���޸�->��ȷ�ϡ��޸���->���޸����޸���->�����顢�ѹر�->��ȷ�ϡ���ȷ��->���޸�����ȷ��->�޸��С�������->�޸��С�������->�ѹرա��½�->���޸����½�->��ȷ��
+״̬С��: �½�����ȷ�ϡ��޸��С������顢�ѹرա����޸�
+== �����鹹ʾ�� ==
+[PASS] ʾ�������ļ����� -> tools/fixtures/defects-5.json
+[PASS] ʾ��˵���ļ����� -> docs/uat/examples.md
+[PASS] �鹹ʾ��ǡΪ 5 �� -> 5 ��
+[PASS] ÿ��ʾ���ļ���ʮ���ֶ���ȫһ�� -> 5/5 ��
+[PASS] ʾ�� ʮ���ֶ��޿�ֵ -> 75/75 �ǿ�
+[PASS] ʾ�� ������� DEF-��λ���� -> DEF-0001 DEF-0002 DEF-0003 DEF-0004 DEF-0005
+[PASS] ʾ�� ���Ψһ -> 5/5
+[PASS] ʾ�� ��Ŵ� DEF-0001 ���� -> DEF-0001..DEF-0005
+[PASS] ʾ�� �˿�ȡֵ���� 2 ���Ϸ�ֵ -> ��Ӫ�ˡ���Ա��
+[PASS] ʾ�� ģ��ȡֵ���� 6 ���Ϸ�ֵ -> 5 ��ģ�鱻ʹ��
+[PASS] ʾ�� ���س̶�ȡֵ�����ĵ� -> ���� 4/4 ��
+[PASS] ʾ�� ���ȼ�ȡֵ�����ĵ� -> ���� 4 ��
+[PASS] ʾ�� ״̬ȡֵ������״̬ -> ���� 5/6 ��״̬
+[PASS] ʾ�� �����¼��״̬ƥ�� -> 5/5 ƥ��
+[PASS] ʾ�� ���ְ汾/�������� vX.Y.Z ������ -> v0.9.2 ����������v0.9.3 ����������v0.9.4 ��������
+[PASS] ʾ�� ���ֲ��費���� 3 �� -> ���� 4 ������� 4 ��
+[PASS] ʾ�� ���ֲ������б�� -> 20 ��ȫ������ſ�ͷ
+[PASS] ʾ�� Ԥ�ڽ����ʵ�ʽ����ͬ -> 5/5
+[PASS] ʾ�� ��ͼ��¼��Ϊ evidence/ �µ�ʾ��·�� -> 5/5
+[PASS] ʾ�� ���ֻ�����̬���ַ��� -> 0 ����
+[PASS] ʾ�� ��������̬���ַ��� -> 0 ����
+[PASS] �������س̶�ȫ�������� -> ����=1������=2��һ��=1����΢=1
+[PASS] ʾ�����������ĸ�״̬ -> �޸��С��ѹرա���ȷ�ϡ������顢�½�
+[PASS] ����ʾ������˵���ļ������ -> 5/5 ����
+��ͨ����: 0
+���: PASS
+EXIT=0
+
+$ venv/Scripts/python -m pytest tests -q -p no:cacheprovider
+..................................                                       [100%]
+34 passed in 8.55s
+EXIT=0
+
+summary: step1=0 step2=0 step3=0 step4=0 step5=0 step6=0
+result: PASS
