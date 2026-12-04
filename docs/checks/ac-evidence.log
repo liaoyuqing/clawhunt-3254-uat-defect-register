@@ -1,0 +1,52 @@
+# AC 编号 | 检查项 | 期望 | 实测 | 证据文件
+AC1 | 登记表表头列数 | 15 列 | 15 列 | tools/reports/ac1-columns.txt
+AC1 | 表头十五列与字段字典逐字一致 | 15/15 一致 | 15/15 一致 | tools/reports/ac1-columns.txt
+AC1 | 登记页示例行数 | 5 行 | 5 行 | tools/reports/ac1-columns.txt
+AC1 | 十五字段取值非空 | 75/75 | 75/75 | tools/reports/ac1-columns.txt
+AC1 | 编号格式与连续性 | DEF-0001 至 DEF-0005 | DEF-0001 至 DEF-0005 连续 | tools/reports/ac1-columns.txt
+AC1 | 端口取值枚举 | 2 个合法值 | 运营端、会员端 | tools/reports/ac1-columns.txt
+AC1 | 模块取值枚举 | 6 个合法值 | 5 个模块被使用 | tools/reports/ac1-columns.txt
+AC1 | 严重程度取值枚举 | 四档 | 覆盖 4/4 档 | tools/reports/ac1-columns.txt
+AC1 | 优先级取值枚举 | 四档 | 覆盖 4 档 | tools/reports/ac1-columns.txt
+AC1 | 状态取值枚举 | 六值 | 覆盖 5/6 个状态 | tools/reports/ac1-columns.txt
+AC1 | 复验记录前缀与状态匹配 | 5/5 | 5/5 匹配 | tools/reports/ac1-columns.txt
+AC1 | 发现版本格式 | vX.Y.Z 加环境名 | v0.9.2、v0.9.3、v0.9.4 三个版本 | tools/reports/ac1-columns.txt
+AC1 | 复现步骤步数 | 每行有序号且不少于 3 步 | 最少 4 步，20 行全部以序号开头 | tools/reports/ac1-columns.txt
+AC1 | 截图或录屏字段形态 | evidence 目录下的 png、jpg 或 mp4 | 5/5 符合 | tools/reports/ac1-columns.txt
+AC1 | 无手机号与邮箱形态字符串 | 0 命中 | 0 命中 | tools/reports/ac1-columns.txt
+AC1 | 状态流转页行数 | 6 行 | 6 行 | tools/reports/ac1-columns.txt
+AC1 | 严重程度定义页行数 | 4 行 | 4 行 | tools/reports/ac1-columns.txt
+AC1 | Markdown 镜像与字段字典同步 | 15 列、15 行 | 15 列、15 行 | tools/reports/ac1-columns.txt
+AC1 | 反向用例：加第十六列 | 校验退出码 1 | 1 失败，提示表头列数不等于 15 | docs/checks/pytest.log
+AC1 | 反向用例：改列名 | 校验退出码 1 | 1 失败，提示表头与字段字典不一致 | docs/checks/pytest.log
+AC1 | 反向用例：加第七个状态行 | 校验退出码 1 | 1 失败，提示状态流转页行数不符 | docs/checks/pytest.log
+AC2 | 状态小节数 | 6 节 | 6 节 | tools/reports/ac2-workflow.txt
+AC2 | 六个状态名逐字一致 | 新建、已确认、修复中、待复验、已关闭、不修复 | 6/6 一致 | tools/reports/ac2-workflow.txt
+AC2 | 每个状态有进入条件 | 6/6 | 6/6 节 | tools/reports/ac2-workflow.txt
+AC2 | 每个状态有可操作角色 | 6/6 | 6/6 节 | tools/reports/ac2-workflow.txt
+AC2 | 每个状态有出口 | 6/6 | 6/6 节 | tools/reports/ac2-workflow.txt
+AC2 | 角色条目总数 | 13 条 | 13 条 | tools/reports/ac2-workflow.txt
+AC2 | 角色名落在五岗位白名单 | 5/5 | 5/5 | tools/reports/ac2-workflow.txt
+AC2 | 拒绝任何人可改状态 | 0 命中 | 0 命中 | tools/reports/ac2-workflow.txt
+AC2 | 合法流转边 | 不少于 6 条 | 10 条 | tools/reports/ac2-workflow.txt
+AC2 | 非法流转边 | 不少于 4 条 | 6 条 | tools/reports/ac2-workflow.txt
+AC2 | 合法与非法不冲突 | 0 冲突 | 0 冲突 | tools/reports/ac2-workflow.txt
+AC2 | 除初始状态外每状态有合法入边 | 5/5 | 5/5 有入边 | tools/reports/ac2-workflow.txt
+AC2 | 反向用例：角色改成任何人 | 校验退出码 1 | 1 失败，提示角色越界 | docs/checks/pytest.log
+AC2 | 反向用例：删一个状态小节 | 校验退出码 1 | 1 失败，提示状态小节数不等于 6 | docs/checks/pytest.log
+AC2 | 反向用例：加与非法边冲突的合法边 | 校验退出码 1 | 1 失败，提示同一对状态既合法又非法 | docs/checks/pytest.log
+AC3 | 虚构示例条数 | 5 条 | 5 条 | tools/reports/ac3-examples.txt
+AC3 | 每条示例键集合等于十五字段 | 5/5 | 5/5 | tools/reports/ac3-examples.txt
+AC3 | 示例字段取值非空 | 75/75 | 75/75 | tools/reports/ac3-examples.txt
+AC3 | 严重程度四档全覆盖 | 4/4 | 致命 1、严重 2、一般 1、轻微 1 | tools/reports/ac3-examples.txt
+AC3 | 状态覆盖 | 至少 4 个 | 5 个（新建、已确认、修复中、待复验、已关闭） | tools/reports/ac3-examples.txt
+AC3 | 复现步骤不少于 3 步 | 5/5 | 最少 4 步 | tools/reports/ac3-examples.txt
+AC3 | 预期结果与实际结果不同 | 5/5 | 5/5 | tools/reports/ac3-examples.txt
+AC3 | 示例说明文件收录五条编号 | 5/5 | 5/5 命中 | tools/reports/ac3-examples.txt
+AC3 | 反向用例：删一条示例 | 校验退出码 1 | 1 失败，提示示例恰为 5 条 | docs/checks/pytest.log
+AC3 | 反向用例：示例写第七种状态 | 校验退出码 1 | 1 失败，提示状态取值属于六状态 | docs/checks/pytest.log
+AC3 | 反向用例：复现步骤只写两步 | 校验退出码 1 | 1 失败，提示复现步骤不少于 3 步 | docs/checks/pytest.log
+AC3 | 反向用例：提交人填手机号 | 校验退出码 1 | 1 失败，提示手机号 1 命中 | docs/checks/pytest.log
+全局 | pytest 用例数 | 34 条 | 34 passed | docs/checks/pytest.log
+全局 | 校验脚本全量断言 | 0 个不通过项 | 71 条断言全部通过，不通过项 0 | docs/checks/validate-all.log
+全局 | 全新目录加全新 venv 复跑 | 六个步骤退出码全 0 | step1 至 step6 全 0，结果 PASS | docs/checks/clean-run.log
